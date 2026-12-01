@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rock Paper Scissors</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="game">
+
+  <!-- ══ SCREEN 1: PROFILE SETUP ══ -->
+  <div class="screen active" id="screen-setup">
+    <div class="setup-card">
+      <h2>Create your profile</h2>
+      <p>Set up before you play</p>
+
+      <div class="avatar-preview" id="setup-avatar">🎮</div>
+
+      <div class="field-group">
+        <label>Display name</label>
+        <input type="text" id="setup-name" placeholder="Enter your name" maxlength="20" />
+      </div>
+
+      <div class="field-group">
+        <label>Username</label>
+        <input type="text" id="setup-tag" placeholder="@username" maxlength="15" />
+      </div>
+
+      <div class="field-group">
+        <label>Avatar emoji</label>
+        <div class="avatar-emoji-row" id="emoji-row"></div>
+      </div>
+
+      <div class="field-group">
+        <label>Avatar color</label>
+        <div class="color-swatches" id="color-swatches"></div>
+      </div>
+
+      <button class="start-btn" id="start-btn" disabled>Let's play →</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 2: GAME ══ -->
+  <div class="screen" id="screen-game">
+
+    <!-- Profile bar -->
+    <div class="profile-bar">
+      <div class="av" id="game-avatar"></div>
+      <div class="info">
+        <div class="pname" id="game-name"></div>
+        <div class="ptag"  id="game-tag"></div>
+      </div>
+      <div class="rank-badge" id="rank-badge">Rookie</div>
+      <button class="edit-profile-btn" id="edit-profile-btn">Edit</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-label">Wins</div><div class="stat-val green" id="wins">0</div></div>
+      <div class="stat-card"><div class="stat-label">Losses</div><div class="stat-val red" id="losses">0</div></div>
+      <div class="stat-card"><div class="stat-label">Draws</div><div class="stat-val amber" id="draws">0</div></div>
+      <div class="stat-card"><div class="stat-label">Streak 🔥</div><div class="stat-val purple" id="streak">0</div></div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <label for="diff">Difficulty:</label>
+      <select id="diff">
+        <option value="random">Random</option>
+        <option value="easy">Easy (biased)</option>
+        <option value="hard">Hard (adaptive)</option>
+        <option value="predict">Predict (reads you)</option>
+      </select>
+      <label for="rounds" style="margin-left:6px">Series:</label>
+      <select id="rounds">
+        <option value="0">Unlimited</option>
+        <option value="3">Best of 3</option>
+        <option value="5">Best of 5</option>
+        <option value="7">Best of 7</option>
+      </select>
+    </div>
+
+    <div class="round-info" id="round-info"></div>
+
+    <!-- Arena -->
+    <div class="arena">
+      <div class="player-side">
+        <div class="side-label" id="arena-player-label">You</div>
+        <div class="choice-display" id="player-display">🤔</div>
+      </div>
+      <div class="vs-badge">VS</div>
+      <div class="cpu-side">
+        <div class="side-label">CPU</div>
+        <div class="choice-display" id="cpu-display">🤖</div>
+      </div>
+    </div>
+
+    <div class="result-banner idle" id="result-banner">Choose your move below</div>
+
+    <div class="choices-wrap">
+      <div class="choices">
+        <button class="choice-btn" data-choice="rock">🪨<span class="btn-label">Rock</span></button>
+        <button class="choice-btn" data-choice="paper">📄<span class="btn-label">Paper</span></button>
+        <button class="choice-btn" data-choice="scissors">✂️<span class="btn-label">Scissors</span></button>
+      </div>
+    </div>
+
+    <div class="info-bar">
+      <span>⚡ Best streak: <strong id="best-streak">0</strong></span>
+      <span>Win rate: <strong id="win-rate">—</strong></span>
+      <span>Total: <strong id="total">0</strong></span>
+    </div>
+
+    <!-- Achievements -->
+    <div class="achieve-section">
+      <div class="history-label">Achievements</div>
+      <div class="achieve-row" id="achieve-row"></div>
+    </div>
+
+    <!-- History -->
+    <div class="history-section">
+      <div class="history-label">Round history (last 20)</div>
+      <div class="history-row" id="history-row"></div>
+    </div>
+
+    <button class="reset-btn" id="reset-btn">↺ Reset game</button>
+  </div>
+
+</div>
+
+<!-- ══ EDIT PROFILE MODAL ══ -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal-box">
+    <h3>Edit profile</h3>
+    <div class="field-group">
+      <label>Display name</label>
+      <input type="text" id="edit-name" maxlength="20" />
+    </div>
+    <div class="field-group">
+      <label>Username</label>
+      <input type="text" id="edit-tag" maxlength="15" />
+    </div>
+    <div class="field-group">
+      <label>Avatar emoji</label>
+      <div class="avatar-emoji-row" id="edit-emoji-row"></div>
+    </div>
+    <div class="field-group">
+      <label>Avatar color</label>
+      <div class="color-swatches" id="edit-color-swatches"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="modal-cancel">Cancel</button>
+      <button class="btn-save"   id="modal-save">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
